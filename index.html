@@ -93,6 +93,9 @@ html,body{overflow-x:clip}
 @media(max-width:980px){header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(14,5,36,.88) 40%,transparent);pointer-events:none}body:has(.strip) header::before{background:linear-gradient(rgba(14,5,36,.5),transparent)}#menub[aria-expanded=true]~*,body:has(#menub[aria-expanded=true]) .peek{visibility:hidden}body:has(#menub[aria-expanded=true]) #menu{visibility:visible}}
 @media(max-width:640px){.lamps .btn{padding:8px 18px;font-size:16.5px;min-height:50px}.lamps .btn.g{padding:8px 15px}.lamps .lnk{padding-inline:2px;font-size:16px;white-space:nowrap}.lamps{flex-wrap:wrap;column-gap:8px}.lamps .sp{flex:1 1 0;min-width:0}.ih{grid-template-columns:64px 1fr;gap:12px}.ih>div:first-child{height:112px}.ih h2{font-size:23px!important;line-height:1.2}}
 @media(max-width:380px){.xs{display:none}}.ih h2{text-wrap:wrap}
+/* phones: keep the backdrop light on memory */
+@media(max-width:980px){.ly{transform:none;will-change:auto}#bg svg *,.poster svg *,.tile svg *{animation:none!important}.poster{content-visibility:auto}.btn.g,.pn,.tot{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.pn{background:rgba(24,12,56,.95)}.btn.g{background:rgba(20,8,48,.82)}}
+@media(max-width:980px){.bld .pn{background:#1b0f3f}}
 </style></head><body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><clipPath id="archc" clipPathUnits="objectBoundingBox"><path d="M0 1V.36C0 .24 .10 .23 .13 .19C.14 .12 .26 .12 .29 .09C.32 .04 .45 .04 .5 0C.55 .04 .68 .04 .71 .09C.74 .12 .86 .12 .87 .19C.90 .23 1 .24 1 .36V1Z"/></clipPath></defs></svg>
 <div id="bg" aria-hidden="true"></div><canvas id="petals" aria-hidden="true"></canvas>

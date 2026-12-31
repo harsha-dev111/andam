@@ -39,7 +39,7 @@ const th=(o,crop,x={})=>{const q=merge(S.p,o),L=E.build(q);return pic(L,q,{crop,
 const CROP={eye:'292 248 122 92',lip:'244 388 112 78',face:'170 100 260 390',cheek:'286 300 126 100',ear:'358 300 110 130',hair:'110 60 400 400',bust:'40 440 520 300'};
 
 /* ---------- world ---------- */
-let bgKey='';const setScene=sc=>{const k=sc.join();if(k===bgKey)return;bgKey=k;const b=$('#bg'),d=document.createElement('div');d.className='scn'+(b.children.length?' in':'');d.innerHTML=VS.html(sc);b.append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('in')));setTimeout(()=>{while(b.children.length>1&&b.firstChild!==d)b.firstChild.remove()},1000)};
+let bgKey='';const setScene=sc=>{const k=sc.join();if(k===bgKey)return;bgKey=k;const b=$('#bg'),d=document.createElement('div');d.className='scn'+(b.children.length?' in':'');d.innerHTML=VS.html(sc);while(b.children.length>1)b.firstChild.remove();b.append(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('in')));setTimeout(()=>{while(b.children.length>1&&b.firstChild!==d)b.firstChild.remove()},1000)};
 const arch=(x,y,w,h)=>{const l=x-w/2,r=x+w/2,t=y-h/2,b=y+h/2,k=Math.min(h*.42,w*.62),f=n=>n.toFixed(1);return`M${f(l)} ${f(b)}V${f(t+k)}C${f(l)} ${f(t+k*.66)} ${f(l+w*.10)} ${f(t+k*.62)} ${f(l+w*.13)} ${f(t+k*.52)}C${f(l+w*.14)} ${f(t+k*.34)} ${f(l+w*.26)} ${f(t+k*.34)} ${f(l+w*.29)} ${f(t+k*.25)}C${f(l+w*.32)} ${f(t+k*.12)} ${f(l+w*.45)} ${f(t+k*.12)} ${f(x)} ${f(t)}C${f(r-w*.45)} ${f(t+k*.12)} ${f(r-w*.32)} ${f(t+k*.12)} ${f(r-w*.29)} ${f(t+k*.25)}C${f(r-w*.26)} ${f(t+k*.34)} ${f(r-w*.14)} ${f(t+k*.34)} ${f(r-w*.13)} ${f(t+k*.52)}C${f(r-w*.10)} ${f(t+k*.62)} ${f(r)} ${f(t+k*.66)} ${f(r)} ${f(t+k)}V${f(b)}Z`};
 const holeSvg='<svg class="hole" aria-hidden="true"><path class="hp" fill="#0b0721" fill-rule="evenodd"/><path class="hl" fill="none" stroke="#ffb23e" stroke-width="5"/></svg>';
 const hole=(el,x,y,w,h)=>{const a=arch(x,y,w,h);$('.hp',el).setAttribute('d',`M-10 -10H${innerWidth+10}V${innerHeight+10}H-10Z${a}`);$('.hl',el).setAttribute('d',a)};
@@ -177,10 +177,11 @@ const onScroll=()=>{const y=scrollY,vh=innerHeight,vw=innerWidth,mob=vw<981;$('h
  $('.who',h).style.transform=`translateX(-50%) scale(${1+p*.08})`;$('.word',h).style.transform=`translateY(${-p*18}vh) scale(${1+p*.12})`;$('.foot',h).style.opacity=cl(1-p*5);$('.foot',h).style.pointerEvents=p>.12?'none':'';
  const fw=mob?vw*.62:vw*.3,fh=mob?vh*.5:vh*.8,cy=mob?vh*.5:vh*.54;hole(st,vw/2,vh*.5+(cy-vh*.5)*q,vw*3.2+(fw-vw*3.2)*q,vh*4+(fh-vh*4)*q);$('.hole',h).style.opacity=p>.1?1:0;
  const a=$('.after',h);a.style.opacity=cl((p-.72)/.16);a.style.transform=`translateY(${(1-cl((p-.72)/.2))*40}px)`;
- const e=$('.eve');if(mob){if(e.getBoundingClientRect().top<vh*.8)setScene(['home','night']);else setScene(['home','dusk'])}else{const er=e.getBoundingClientRect(),ep=cl(-er.top/(e.offsetHeight-vh));
+ const e=$('.eve'),end=$('.fin').getBoundingClientRect().top<vh*.9;
+ if(mob)setScene(end?['wedding','night']:e.getBoundingClientRect().top<vh*.8?['home','night']:['home','dusk']);else{const er=e.getBoundingClientRect(),ep=cl(-er.top/(e.offsetHeight-vh));
  if(er.top<vh*.6){const o=ez(cl(ep/.13)),es=$('.stick',e);hole(es,vw/2,cy+(vh*.5-cy)*o,fw+(vw*3.2-fw)*o,fh+(vh*4-fh)*o);$('.hole',es).style.opacity=o>=1?0:1;evTo(er.bottom<vh*.4?3:Math.min(3,Math.floor(cl((ep-.1)/.9)*4)));$('.tx',e).style.opacity=$('.clock',e).style.opacity=cl((ep-.08)/.06)}else{evi=-1;setScene(['home','dusk'])}}
  const s=$('#say'),sr=s.getBoundingClientRect(),sp=cl((vh*.72-sr.top)/(sr.height*.72)),w=$$('span',s);w.forEach((x,i)=>x.classList.toggle('on',i/w.length<sp));
- if($('.fin').getBoundingClientRect().top<vh*.9)setScene(['wedding','night'])};
+ if(end&&!mob)setScene(['wedding','night'])};
 let tick=0;addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;onScroll()})}},{passive:true});addEventListener('resize',onScroll);
 if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const b=$('#bg').style;b.setProperty('--mx',(e.clientX/innerWidth-.5)*2);b.setProperty('--my',(e.clientY/innerHeight-.5)*2)},{passive:true});
 const menu=o=>{$('#menu').classList.toggle('on',o);const b=$('#menub');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');if(o)$('#menu a')?.focus({preventScroll:true})};
