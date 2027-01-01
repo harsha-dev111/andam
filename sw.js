@@ -1,5 +1,5 @@
 /* Always tries the newest files first. The saved copy is only used when there is no connection. */
-var KEEP='andam-v1',FILES=['./','index.html','app.js','data.js','catalogue.js','engine.js','art-face.js','art-scene.js','art-kit.js','install.js','manifest.webmanifest','icons/icon-192.png'];
+var KEEP='andam-v2',FILES=['./','index.html','app.js','data.js','catalogue.js','engine.js','art-face.js','art-scene.js','art-kit.js','install.js','manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(KEEP).then(function(c){return c.addAll(FILES)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('andam-')===0&&n!==KEEP}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){var r=e.request,u=new URL(r.url);if(r.method!=='GET')return;var mine=u.origin===location.origin,font=/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);if(!mine&&!font)return;

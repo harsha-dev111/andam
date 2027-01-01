@@ -6,7 +6,7 @@ const blank=()=>({v:1,adult:false,method:'quiz',name:'',tone:null,toneSource:'',
  occ1:null,occ2:null,occOther:'',date:'',outfit:{cat:null,sub:null,c1:null,c2:null,fabric:null,emb:null,embc:null,form:null,jewel:null,neck:null,hair:null},
  env:{loc:null,time:null,light:null,level:null,dur:null,temp:null,hum:null,expo:null,ac:null,sweat:null,rain:null},photo:[],
  pref:{intensity:null,finish:null,coverage:null,lip:null,eye:null,cheek:null,colour:null,family:null,skill:null,budget:null},
- owned:[],off:[],on:[],pick:{},face:'a',showUnchecked:false,learn:{depth:0,under:0,wear:0,paused:[],notes:[],finish:null,dir:null,not:null}});
+ owned:[],off:[],on:[],pick:{},face:'a',showUnchecked:false,avoidWhy:null,learn:{depth:0,under:0,wear:0,paused:[],notes:[],finish:null,dir:null,not:null}});
 
 /* Five-question skin check. Q4 can now settle a disagreement between Q1 and Q2. */
 const quiz=a=>{
@@ -188,7 +188,7 @@ const build=S=>{
   for(const p of all){if(s.learn.paused.includes(p.id)){removed++;continue}rk.push(score(p))}
   rk.sort((a,b)=>b.tot-a.tot||a.p.price-b.p.price);
   kit.push({t:w.t,label:c.label,cat:c.cat,need:w.need,why:w.why,wanted:w.vary[0],rank:rk,i:0,shade:shadeOf(c),swatch:swatch(c),isShade:c.shade===1,own,core:CORE.includes(w.t),browse:T.browse[w.t]||'',owned:s.owned.includes(w.t)})}
- const blocked=anyAvoid&&!s.showUnchecked,price=k=>k.rank[k.i].p.price,on=()=>kit.filter(k=>k.sel),cap2=()=>on().reduce((a,k)=>a+price(k),0);
+ const blocked=anyAvoid&&!s.showUnchecked&&s.avoidWhy!=='prefer',price=k=>k.rank[k.i].p.price,on=()=>kit.filter(k=>k.sel),cap2=()=>on().reduce((a,k)=>a+price(k),0);
  for(const k of kit){k.unchecked=!!anyAvoid&&!k.own;k.none=k.own||!k.rank.length||blocked;k.sel=!k.none&&!k.owned&&k.need!==Z;
   if(s.off.includes(k.t))k.sel=false;if(s.on.includes(k.t)&&!k.none&&!k.owned)k.sel=true;
   const j=s.pick[k.t]?k.rank.findIndex(r=>r.p.id===s.pick[k.t]):-1;k.fixed=j>=0;if(j>=0)k.i=j}

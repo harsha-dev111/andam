@@ -2,13 +2,13 @@
 {
 const T = {};
 T.tones = [['Very fair','#F6E2CE'],['Fair','#EED2B5'],['Light','#E6C09B'],['Light-medium','#D8AE83'],['Medium','#C9956C'],['Tan','#B98059'],['Deep tan','#A56C4C'],['Deep','#8B583F'],['Very deep','#704532'],['Rich deep','#523426']].map((t,i)=>({id:i+1,label:t[0],hex:t[1]}));
-T.under = [['cool','Cool','Rosy, pink or bluish cast'],['neutral_cool','Neutral-cool','Balanced, slightly rosy'],['neutral','Neutral','Balanced warm and cool'],['neutral_warm','Neutral-warm','Balanced, slightly golden'],['warm','Warm','Golden, yellow or peach cast'],['olive','Olive','Muted green or grey-gold cast'],['unsure','Not sure','We’ll show you two versions to compare']];
-T.type = [['normal','Normal','Balanced, no tightness or shine'],['dry','Dry','Tight, flaky or rough'],['oily','Oily','Shine across most of the face'],['combination','Combination','Oily T-zone, drier cheeks'],['unsure','Not sure','Take the five-question check']];
-T.traits = [['sensitive','Sensitive or reactive'],['dehydrated','Dehydrated'],['acne_prone','Acne-prone'],['barrier','Easily irritated'],['seasonal','Changes with season'],['mature','Mature-skin concerns']];
-T.concerns = [['active_acne','Active breakouts'],['blackheads','Blackheads'],['whiteheads','Whiteheads'],['acne_marks','Post-acne dark marks'],['hyperpigmentation','Hyperpigmentation'],['melasma','Melasma'],['dark_circles','Dark circles'],['uneven','Uneven tone'],['redness','Redness'],['pores','Visible pores'],['fine_lines','Fine lines'],['wrinkles','Wrinkles'],['texture','Rough texture'],['dry_patches','Dry patches'],['dull','Dull appearance'],['scars','Acne scarring']];
-T.acne = [['none','No active acne','You may still have marks or scars'],['mild','A few occasional pimples',''],['moderate','Regular breakouts in several areas',''],['high','Many inflamed or painful breakouts','We will keep the base light and suggest expert care'],['unknown','Not sure','']];
-T.acneMore = [['comedones','Whiteheads or blackheads'],['inflamed','Inflamed pimples'],['deep','Deep, painful bumps'],['marks','Acne marks'],['scars','Acne scars']];
-T.avoid = [['fragrance','Fragrance'],['essential_oils','Essential oils'],['nut_oils','Nut oils'],['coconut','Coconut derivatives'],['lanolin','Lanolin'],['beeswax','Beeswax'],['carmine','Carmine'],['silicones','Silicones'],['parabens','Parabens'],['latex','Latex']];
+T.under=[['cool','Cool','Pink or rosy underneath'],['neutral_cool','Neutral-cool','In between, slightly rosy'],['neutral','Neutral','Neither pink nor golden'],['neutral_warm','Neutral-warm','In between, slightly golden'],['warm','Warm','Golden, yellow or peachy'],['olive','Olive','Slightly green or grey-gold'],['unsure','Not sure','We’ll show two versions to compare']];
+T.type=[['normal','Normal','Not tight, not shiny'],['dry','Dry','Tight, flaky or rough'],['oily','Oily','Shiny over most of the face'],['combination','Combination','Shiny forehead and nose, drier cheeks'],['unsure','Not sure','Take a quick five-question check']];
+T.traits=[['sensitive','Sensitive','Stings, burns or reacts to products'],['dehydrated','Dehydrated','Feels tight, even when shiny'],['acne_prone','Acne-prone','Gets pimples often'],['barrier','Easily irritated','Turns red or rough quickly'],['seasonal','Changes with season','Oilier in summer, drier in winter'],['mature','Mature skin','Softer, with some lines']];
+T.concerns=[['active_acne','Active breakouts'],['blackheads','Blackheads','Tiny dark dots, often on the nose'],['whiteheads','Whiteheads','Small bumps with no opening'],['acne_marks','Pimple marks','Flat marks left behind'],['hyperpigmentation','Dark spots','Patches darker than your skin'],['melasma','Melasma','Brown patches, often on both cheeks'],['dark_circles','Dark circles','Shadows under the eyes'],['uneven','Uneven tone','Some areas darker than others'],['redness','Redness','Pink or red areas'],['pores','Visible pores','Small openings you can see'],['fine_lines','Fine lines','Light lines when you smile'],['wrinkles','Wrinkles','Lines that stay'],['texture','Rough texture','Feels bumpy to touch'],['dry_patches','Dry patches','Small flaky areas'],['dull','Dull skin','Looks tired, with little glow'],['scars','Acne scars','Small dents left by pimples']];
+T.acne=[['none','No pimples now','Marks or scars are fine'],['mild','A few, now and then'],['moderate','Often, in several areas'],['high','Many, and painful','We’ll keep the base light'],['unknown','Not sure']];
+T.acneMore=[['comedones','Whiteheads or blackheads'],['inflamed','Red, swollen pimples'],['deep','Deep, painful bumps'],['marks','Pimple marks'],['scars','Acne scars']];
+T.avoid=[['fragrance','Fragrance','Added scent or perfume'],['essential_oils','Essential oils','Such as lavender or tea tree'],['nut_oils','Nut oils','Such as almond'],['coconut','Coconut','Ingredients made from coconut'],['lanolin','Lanolin','A wax from sheep’s wool'],['beeswax','Beeswax','Common in lipsticks'],['carmine','Carmine','A red colour made from insects'],['silicones','Silicones','Give a smooth, slippery feel'],['parabens','Parabens','A type of preservative'],['latex','Latex','In some lash glues and sponges']];
 /* occasion: id, label, group, defaults [formality, location, time, light, duration, photo, intensity, activity] */
 const O = (g,rows)=>rows.map(r=>({group:g,id:r[0],label:r[1],d:{form:r[2],loc:r[3],time:r[4],light:r[5],dur:r[6],photo:r[7],intensity:r[8],sweat:r[9]}}));
 T.occ = [
@@ -31,31 +31,31 @@ T.fabric=[['cotton','Cotton'],['silk','Silk'],['chiffon','Chiffon'],['georgette'
 T.emb=[['minimal','Minimal'],['moderate','Moderate'],['heavy','Heavy']];
 T.embc=[['none','None'],['gold','Gold'],['silver','Silver'],['colourful','Colourful']];
 T.form=[['casual','Casual'],['smart_casual','Smart casual'],['formal','Formal'],['festive','Festive'],['bridal','Bridal'],['performance','Performance']];
-T.jewel=[['gold','Gold'],['silver','Silver'],['pearls','Pearls'],['oxidised','Oxidised'],['none','None'],['unsure','Not sure']];
+T.jewel=[['gold','Gold'],['silver','Silver'],['pearls','Pearls'],['oxidised','Oxidised','Dark, antique silver'],['none','None'],['unsure','Not sure']];
 T.neck=[['round','Round'],['v','V-neck'],['square','Square'],['boat','Boat'],['high','High or collared'],['off','Off-shoulder']];
 T.hair=[['open','Open'],['bun','Bun'],['braid','Braid'],['pony','Ponytail'],['short','Short'],['covered','Covered']];
 T.env = {
 loc:['Location',[['indoor','Indoor'],['outdoor','Outdoor'],['mixed','Both'],['not_sure','Not sure']]],
 time:['Time of day',[['morning','Morning'],['afternoon','Afternoon'],['golden','Golden hour'],['evening','Evening'],['night','Night']]],
-light:['Main light',[['daylight','Daylight'],['warm_led','Warm LED'],['neutral_led','Neutral LED'],['cool_led','Cool LED'],['fluorescent','Fluorescent'],['tungsten','Tungsten'],['studio','Studio or ring light'],['flash','Flash'],['mixed','Mixed'],['unsure','Not sure']]],
+light:['Main light',[['daylight','Daylight','Outdoors or by a window'],['warm_led','Yellow light','Homes, banquet halls'],['neutral_led','White light','Most offices and shops'],['cool_led','Bluish light','Some halls and stages'],['fluorescent','Tube light','Older offices, corridors'],['tungsten','Old-style bulbs','A soft orange glow'],['studio','Studio light','Ring lights, photo shoots'],['flash','Camera flash','Photos after dark'],['mixed','Mixed','More than one kind'],['unsure','Not sure']]],
 level:['Brightness',[['low','Low'],['medium','Medium'],['high','High'],['variable','Changes']]],
 dur:['How long',[['under2','Under 2 hours'],['2to4','2 to 4'],['4to8','4 to 8'],['over8','Over 8 hours']]],
 temp:['Temperature',[['cool','Cool'],['comfortable','Comfortable'],['warm','Warm'],['hot','Hot'],['unsure','Not sure']]],
-hum:['Humidity',[['low','Low'],['moderate','Moderate'],['high','High'],['unsure','Not sure']]],
+hum:['Humidity',[['low','Low','Dry air'],['moderate','Medium','Comfortable'],['high','High','Sticky, like the coast or monsoon'],['unsure','Not sure']]],
 expo:['Where you will be',[['indoors','Mostly indoors'],['outdoors','Mostly outdoors'],['transitions','Moving between']]],
 ac:['Air conditioning',[['ac','Mostly AC'],['no_ac','No AC'],['mixed','Some'],['unsure','Not sure']]],
-sweat:['Activity',[['low','Low'],['moderate','Moderate'],['high','High']]],
+sweat:['How active',[['low','Mostly sitting'],['moderate','Walking about'],['high','Dancing a lot']]],
 rain:['Chance of rain',[['no','Unlikely'],['yes','Likely']]]};
-T.photo=[['none','No photos'],['phone','Phone camera'],['pro','Professional camera'],['video','Video'],['flash','Flash photography'],['live','Livestream or content']];
-T.intensity=[['barely','Barely-there','Minimal visible enhancement'],['natural','Natural','Evened skin, subtle definition'],['minimal','Minimal glam','A little more colour'],['soft','Soft glam','Defined eyes, cheeks and skin'],['full','Full glam','Stronger skin, eyes and lips'],['bridal','Bridal glam','Durable and camera-ready'],['editorial','Editorial','Creative and unconventional']];
-T.finish=[['matte','Matte'],['natural','Natural'],['satin','Satin'],['dewy','Dewy'],['radiant','Radiant'],['luminous','Luminous']];
-T.coverage=[['sheer','Sheer'],['light','Light'],['medium','Medium'],['full','Full'],['buildable','Buildable']];
-T.lip=[['nude','Nude'],['bold','Bold'],['glossy','Glossy'],['matte','Matte'],['satin','Satin'],['tinted','Tinted']];
-T.eye=[['neutral','Neutral'],['smoky','Smoky'],['colourful','Colourful'],['winged','Winged liner'],['minimal','Minimal liner'],['shimmer','Shimmer or metallic']];
-T.cheek=[['blush','Blush-focused'],['contour','Contour-focused'],['bronzer','Bronzer-focused'],['highlight','Subtle highlight']];
-T.colour=[['warm','Warm'],['cool','Cool'],['neutral','Neutral'],['custom','I will pick a family'],['none','No preference']];
+T.photo=[['none','No photos'],['phone','Phone camera','Selfies and group photos'],['pro','Photographer','A professional camera'],['video','Video','Moving, often for hours'],['flash','Camera flash','Bright burst, common at weddings'],['live','Reels or live video','Close to the camera']];
+T.intensity=[['barely','Barely-there','Looks like no makeup'],['natural','Natural','Your skin, a little neater'],['minimal','Minimal glam','A little more colour'],['soft','Soft glam','Defined eyes and cheeks'],['full','Full glam','Strong eyes, lips and skin'],['bridal','Bridal glam','Lasts long, made for photos'],['editorial','Editorial','Bold and creative']];
+T.finish=[['matte','Matte','No shine'],['natural','Natural','Like your own skin'],['satin','Satin','A soft sheen'],['dewy','Dewy','Fresh, slightly shiny'],['radiant','Radiant','A healthy glow'],['luminous','Luminous','A strong, lit-up glow']];
+T.coverage=[['sheer','Sheer','Your skin shows through'],['light','Light','Evens things a little'],['medium','Medium','Hides most marks'],['full','Full','Hides nearly everything'],['buildable','Buildable','Starts light, add where needed']];
+T.lip=[['nude','Nude','Close to your lip colour'],['bold','Bold','Strong and noticeable'],['glossy','Glossy','Shiny'],['matte','Matte','Flat, no shine'],['satin','Satin','Soft shine'],['tinted','Tinted','A light wash of colour']];
+T.eye=[['neutral','Neutral','Soft browns'],['smoky','Smoky','Dark and blended'],['colourful','Colourful','Picks up your outfit'],['winged','Winged liner','The line flicks out'],['minimal','Minimal liner','One thin line'],['shimmer','Shimmer','Sparkle on the lid']];
+T.cheek=[['blush','Blush','A flush of colour'],['contour','Contour','Soft shadow under the cheekbones'],['bronzer','Bronzer','Warm, sunny skin'],['highlight','Highlight','A glow on the cheekbones']];
+T.colour=[['warm','Warm','Peach, brick, bronze'],['cool','Cool','Berry, mauve, rose'],['neutral','Neutral','Soft brown and rose'],['custom','Let me pick','Rose, berry, red and more'],['none','No preference','We’ll match your undertone']];
 T.family=[['rose','Rose'],['berry','Berry'],['terracotta','Terracotta'],['plum','Plum'],['red','Red'],['coral','Coral'],['nude','Brown nude']];
-T.skill=[['easy','Beginner, keep it easy'],['comfortable','Comfortable'],['advanced','Advanced'],['pro','A professional will apply it']];
+T.skill=[['easy','Me, a beginner','Few steps, simple tools'],['comfortable','Me, I do it often','Everyday steps are easy'],['advanced','Me, I’m experienced','Liner and blending are easy'],['pro','A makeup artist','We’ll write for a professional']];
 T.budget=[['1000','Up to ₹1,000'],['2500','Up to ₹2,500'],['5000','Up to ₹5,000'],['10000','Up to ₹10,000'],['none','No limit']];
 T.quiz=[
 {q:'How does your face feel about 30 minutes after washing, with nothing applied?',a:[['dry','Tight or stretched'],['normal','Comfortable'],['oily','Oily or shiny'],['combination','Oily T-zone, dry cheeks']]},
